@@ -3,7 +3,7 @@ console.log('Tubi Highlights Extractor: Background script loaded');
 
 // Gemini API Configuration
 const GEMINI_API_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
-const DEFAULT_API_KEY = 'AIzaSyC5AQZWzk5xX3m8bvbAZxJeEBklt4j7eJ8';
+const DEFAULT_API_KEY = '{Your Token}';
 
 // Listen to messages from content script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
