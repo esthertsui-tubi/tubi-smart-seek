@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Tubi Smart Seek",
+  "version": "1.1.0",
+  "description": "AI-powered highlights for seeking",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.tubitv.com/*",
+    "*://*.tubi.tv/*",
+    "*://*.production-public.tubi.io/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.tubitv.com/*", "*://*.tubi.tv/*","*://*.production-public.tubi.io/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tubi Highlights SETUP"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": ["*://*.tubitv.com/*", "*://*.tubi.tv/*","*://*.production-public.tubi.io/*"]
+    }
+  ]
+}
+

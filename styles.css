@@ -1,0 +1,150 @@
+/* Tubi Highlights - Timeline markers only (no player UI) */
+
+/* Highlight Markers on Timeline - Vertical line markers */
+.tubi-highlight-marker {
+  position: absolute !important;
+  width: 4px !important;
+  height: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) translateX(-50%) !important;
+  background: rgb(255, 255, 255) !important;
+  border: none !important;
+  border-radius: 2px !important;
+  cursor: pointer !important;
+  z-index: 999999999 !important;
+  transition: all 0.2s ease !important;
+  pointer-events: auto !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 8px rgba(255, 255, 19, 0.8) !important;
+}
+
+.tubi-highlight-marker:hover {
+  background: rgb(255, 255, 19) !important;
+  width: 6px !important;
+  box-shadow: 0 0 12px rgba(255, 255, 19, 1) !important;
+  z-index: 1000000000 !important;
+}
+
+/* Tooltip - Hover summary display (below the timeline) */
+.tubi-highlight-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 12px;
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  width: 216px;
+  max-height: 100px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  display: none;
+  z-index: 10000000;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  animation: tooltipFadeIn 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Tooltip arrow (pointing up) */
+.tubi-highlight-tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom-color: rgba(0, 0, 0, 0.95);
+}
+
+.tooltip-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: rgb(255, 255, 19);
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip-description {
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Marker appear animation */
+.tubi-highlight-marker {
+  animation: markerAppear 0.3s ease backwards;
+}
+
+@keyframes markerAppear {
+  from {
+    opacity: 0;
+    height: 0;
+  }
+  to {
+    opacity: 1;
+    height: 100%;
+  }
+}
+
+.tubi-highlight-marker:nth-child(1) { animation-delay: 0.05s; }
+.tubi-highlight-marker:nth-child(2) { animation-delay: 0.1s; }
+.tubi-highlight-marker:nth-child(3) { animation-delay: 0.15s; }
+.tubi-highlight-marker:nth-child(4) { animation-delay: 0.2s; }
+.tubi-highlight-marker:nth-child(5) { animation-delay: 0.25s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  #tubi-highlights-panel {
+    top: 8px;
+    right: 8px;
+  }
+
+  .extract-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .btn-text {
+    font-size: 11px;
+  }
+
+  .tubi-highlight-marker {
+    width: 3px !important;
+  }
+
+  .tubi-highlight-tooltip {
+    min-width: 160px;
+    max-width: 220px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  
+  .tooltip-title {
+    font-size: 12px;
+  }
+  
+  .tooltip-description {
+    font-size: 10px;
+  }
+}
+
